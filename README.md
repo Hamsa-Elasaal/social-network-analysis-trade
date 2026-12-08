@@ -1,9 +1,13 @@
+![South Asian-Southern African trade network](social-network-analysis-trade.png)
+
 # Social Network Analysis of South Asian–Southern African Trade (2024)
 
-This repository contains two complementary versions of the project:
+This repository holds a Python reimplementation of a Gephi network project. The original Gephi project and final report are not in the repository yet.
 
-1. **Gephi (original project):** the supplied native Gephi project and final report.
-2. **Python (reproducible implementation):** a notebook and supporting script that reconstruct the directed, weighted network from the supplied node and edge tables, calculate network measures, generate visualizations, and compare selected results.
+The two versions of the project:
+
+1. **Gephi (original project):** the original project, built in Gephi from the supplied node and edge tables (the Gephi file and report are not included here).
+2. **Python (reproducible implementation):** a script that reconstructs the directed, weighted network from the supplied node and edge tables, calculates network measures and compares selected results with the Gephi values (see `python/outputs/gephi_python_comparison.csv`).
 
 ## Research question
 How is trade structured, integrated, and distributed in terms of power and influence among selected South Asian and Southern African countries when represented as a directed, weighted network?
@@ -22,29 +26,31 @@ The supplied materials do not contain the complete UN Comtrade query metadata (c
 ```text
 README.md
 DATA-SOURCE.md
-SNA_Final_Report.pdf
+social-network-analysis-trade.png   (banner image)
 data/
   SASA_NODES.csv
   SASA_EDGES.csv
-gephi/
-  SNA_Trade_Network.gephi
 python/
-  SNA_Trade_Network_Analysis.ipynb
   sna_analysis.py
   requirements.txt
-  figures/
   outputs/
+    communities.csv
+    gephi_python_comparison.csv
+    network_summary.csv
+    robustness_fixed_order.csv
 ```
+
+Not in the repository yet: the final report PDF, the native Gephi project file, the Python notebook and the figures folder.
 
 ## Run the Python version
 From the repository root:
 
 ```bash
 python -m pip install -r python/requirements.txt
-jupyter notebook python/SNA_Trade_Network_Analysis.ipynb
+python python/sna_analysis.py
 ```
 
-The notebook locates the `data/` directory relative to the repository root. It exports metric tables and figures into `python/outputs/` and `python/figures/`.
+The script locates the `data/` directory relative to the repository root and exports metric tables into `python/outputs/` and figures into `python/figures/` (created on the first run).
 
 ## Measures covered
 - Degree, in-degree, out-degree, weighted in-degree, weighted out-degree, and total weighted degree
@@ -65,4 +71,4 @@ The report identifies Bangladesh as the largest importer, but the supplied edge 
 Trade weights represent export values (strength/volume), not travel costs. They are not used directly as shortest-path distances.
 
 ## Report status
-The supplied final report is included with student ID numbers removed from the contribution page while contributor names and task descriptions are retained. The earlier proposal is excluded because it concerned a different topic and was not used for this final project.
+The supplied final report is not included in this repository. When added, it will have student ID numbers removed from the contribution page while contributor names and task descriptions are retained. The earlier proposal is excluded because it concerned a different topic and was not used for this final project.
